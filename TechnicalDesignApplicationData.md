@@ -34,29 +34,27 @@ The XML document will have a root element called `NotificationFramework`. Note: 
 
 There are several values that control/configure the way the service invokes notifiers. Beyond that, each notifier will have its own specific fields that provide the data which will be used by the notifier itself.
 
-Each notifier will be represented by a Notifier element. Each Notifier element will have a `type` attribute which indicates which type of notifier can consume this data. For each Notifier element, the service must guarantee that it invokes each notifier that might be able to consume the Notifier element. If a mechanism is implemented whereby a notifier can indicate the types of Notifier element it can consume, the service may use this mechanism to reduce the number of invocations.
+Each notifier will be represented by a Notifier element. Each Notifier element will have a `type` attribute which indicates which type of notifier can consume this data. For each Notifier element, the service must guarantee that it invokes each notifier that might be able to consume the `Notifier` element. If a mechanism is implemented whereby a notifier can indicate the types of `Notifier` element it can consume, the service may use this mechanism to reduce the number of invocations.
 
-The values which control notification will begin with `notification_`. These attributes are listed below under `Notification Attributes`.
+The values which control notification will begin with `notification_`. These attributes are listed below under **Notification Attributes**.
 
-Depending on the type of Notifier element, other elements may be present, so for example, an email notifier will require an email address.
+Depending on the type of `Notifier` element, other elements may be present, so for example, an email notifier will require an email address.
 
 #### Notification Attributes ####
- - `notification_frequency` - this allows you to specify a notification frequency as an integer followed by either H, M, or D to indicate Hours, Minutes or Days** notification\_last\_send - this field is used by the service to store the last time that the notification was executed. Any string which can be successfully parsed by .NET's DateTime class is acceptable, but the ISO 8601 format is preferred.
+ - `notification_frequency` - this allows you to specify a notification frequency as an integer followed by either **H**, **M**, or **D** to indicate Hours, Minutes or Days
+ - `notification_last_send` - this field is used by the service to store the last time that the notification was executed. Any string which can be successfully parsed by .NET's DateTime class is acceptable, but the ISO 8601 format is preferred.
 
 #### Sample Xml ####
     <NotificationFramework>
-
         <Notifier type="WorkflowEmailNotifier" 
                   notification_frequency="3D" 
                   notification_last_send="2012-10-07T23:13Z">
             <EmailAddress>punter@outfit.org</EmailAddress>
         </Notifier>
-   
         <Notifier type="WorkflowTwitterNotifier" 
                   notification_frequency="3D" 
                   notification_last_send="2012-10-07T23:13Z">
            <TwitterName>TridionLovingHackyGeek</TwitterName>
         </Notifier>
-
     </NotificationFramework> 
 
