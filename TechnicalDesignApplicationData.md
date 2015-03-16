@@ -11,15 +11,18 @@ There are various parts of the system that create or consume application data. S
 ## User Application data ##
 We have decided to use application data on the User objects to manage notifications. The Tridion Application data API specifies three fields:
 
-  1. Application Id
-> > This allows data to be identified as being "owned" by a given piece of software. For example, the Tridion CME uses application data on users, for which the application id is "cme:UserPreferences". For our framework, we will use an application Id of "code.google.com/p/tridion-notification-framework". (The /p/ ensures that if a curious person should paste this into their browser's address bar, they will end up at the right place)
+1. Application Id
+   
+    This allows data to be identified as being "owned" by a given piece of software. For example, the Tridion CME uses application data on users, for which the application id is "cme:UserPreferences". For our framework, we will use an application Id of "code.google.com/p/tridion-notification-framework". (The /p/ ensures that if a curious person should paste this into their browser's address bar, they will end up at the right place)
 
 
-> 2) Data
-The data format is not specified by Tridion, which simply stores raw bytes for you, and serves them back on demand. For our framework, the data will be an XML document, the format of which is described below.
+2. Data
 
-> 3) Type
-This is simply a text field which you can use to help your software understand how to interpret the raw bytes of the Data field. As our design already dictates an XML document, which may contain data relevant to various kinds of notifiers, we will use a default value of "xml".
+    The data format is not specified by Tridion, which simply stores raw bytes for you, and serves them back on demand. For our framework, the data will be an XML document, the format of which is described below.
+
+3. Type
+
+    This is simply a text field which you can use to help your software understand how to interpret the raw bytes of the Data field. As our design already dictates an XML document, which may contain data relevant to various kinds of notifiers, we will use a default value of "xml".
 
 ## Data format ##
 ### Encoding ###
@@ -39,43 +42,18 @@ Depending on the type of Notifier element, other elements may be present, so for
 **notification\_frequency - this allows you to specify a notification frequency as an integer followed by either H, M, or D to indicate Hours, Minutes or Days** notification\_last\_send - this field is used by the service to store the last time that the notification was executed. Any string which can be successfully parsed by .NET's DateTime class is acceptable, but the ISO 8601 format is preferred.
 
 #### Sample Xml ####
-```xml
+    <NotificationFramework>
 
-<NotificationFramework>
+        <Notifier type="WorkflowEmailNotifier" 
+                  notification_frequency="3D" 
+                  notification_last_send="2012-10-07T23:13Z">
+            <EmailAddress>punter@outfit.org</EmailAddress>
+        </Notifier>
+   
+        <Notifier type="WorkflowTwitterNotifier" 
+                  notification_frequency="3D" 
+                  notification_last_send="2012-10-07T23:13Z">
+           <TwitterName>TridionLovingHackyGeek</TwitterName>
+        </Notifier>
 
-<Notifier type="WorkflowEmailNotifier"
-notification_frequency="3D"
-notification_last_send="2012-10-07T23:13Z">
-<EmailAddress>punter@outfit.org
-
-Unknown end tag for &lt;/EmailAddress&gt;
-
-
-
-
-
-Unknown end tag for &lt;/Notifier&gt;
-
-
-
-<Notifier type="WorkflowTwitterNotifier"
-notification_frequency="3D"
-notification_last_send="2012-10-07T23:13Z">
-<TwitterName>TridionLovingHackyGeek
-
-Unknown end tag for &lt;/TwitterName&gt;
-
-
-
-
-
-Unknown end tag for &lt;/Notifier&gt;
-
-
-
-
-
-Unknown end tag for &lt;/NotificationFramework&gt;
-
-
-```
+    </NotificationFramework> 
